@@ -1,0 +1,3 @@
+# Match the cursor theme used across Wayland and X11 apps.
+XCURSOR_THEME=Bibata-Original-Classic
+XCURSOR_SIZE=24

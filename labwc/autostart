@@ -1,0 +1,34 @@
+#!/bin/sh
+# labwc-only setup; do not hard-code WAYLAND_DISPLAY (it changes per login).
+export XDG_CURRENT_DESKTOP=labwc:wlroots
+export XDG_SESSION_DESKTOP=labwc
+export DESKTOP_SESSION=labwc
+
+# Apply the previous desktop's 150% scale before starting the panel.
+# eDP connector names change when switching BIOS GPU modes.
+for output in eDP-1 eDP-2; do
+    if wlr-randr --output "$output" --mode 2560x1600@240 --scale 1.5 >/dev/null 2>&1; then
+        break
+    fi
+done
+
+# Publish this compositor's actual environment and Wayland socket.
+dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP DESKTOP_SESSION DISPLAY
+
+# Start the labwc session target and the regular XDG autostart entries.
+# The labwc-session.target drop-in pulls XDG autostart in by dependency.
+systemctl --user start labwc-session.target
+# Explicit start is idempotent and avoids relying on stale enablement links.
+systemctl --user --no-block start dms.service
+
+# Start Fcitx5 and make Rime the active input method after D-Bus is ready.
+systemctl --user --no-block start 'app-org.fcitx.Fcitx5@autostart.service' >/dev/null 2>&1 || true
+(
+    for _ in 1 2 3 4 5 6 7 8; do
+        if fcitx5-remote --check >/dev/null 2>&1; then
+            fcitx5-remote -s rime >/dev/null 2>&1
+            exit 0
+        fi
+        sleep 1
+    done
+) &

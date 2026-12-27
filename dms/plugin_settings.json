@@ -1,0 +1,19 @@
+{
+  "dankKDEConnect": {
+    "enabled": true
+  },
+  "quickCapture": {
+    "enabled": true,
+    "includeCursor": true
+  },
+  "dankSoftwareDepot": {
+    "enabled": true,
+    "heldPackages": {
+      "system/rustdesk": "IgnorePkg"
+    },
+    "checkDurationSecs": 34
+  },
+  "dockerManager": {
+    "enabled": true
+  }
+}

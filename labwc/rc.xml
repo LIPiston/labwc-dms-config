@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<labwc_config>
+  <core>
+    <primarySelection>no</primarySelection>
+  </core>
+  <desktops number="3" />
+
+  <keyboard>
+
+    <keybind key="W-s"><action name="Execute" command="dms ipc call spotlight toggle" /></keybind>
+    <keybind key="W-b"><action name="Execute" command="google-chrome-stable" /></keybind><keybind key="W-e"><action name="Execute" command="nautilus" /></keybind>
+    <keybind key="W-Return"><action name="Execute" command="kitty" /></keybind>
+    <keybind key="W-l"><action name="Execute" command="dms ipc call lock lock" /></keybind>
+    <keybind key="W-v"><action name="Execute" command="dms ipc call clipboard toggle" /></keybind>
+    <keybind key="W-a"><action name="Execute" command="dms ipc call control-center toggle" /></keybind>
+    <keybind key="W-n"><action name="Execute" command="dms ipc call notifications toggle" /></keybind>
+    <keybind key="W-i"><action name="Execute" command="dms ipc call settings focusOrToggle" /></keybind>
+    <keybind key="W-x"><action name="Execute" command="dms ipc call powermenu toggle" /></keybind>
+    <keybind key="W-C-Left"><action name="GoToDesktop" to="left" wrap="yes" /></keybind>
+    <keybind key="W-C-Right"><action name="GoToDesktop" to="right" wrap="yes" /></keybind>
+    <keybind key="W-C-S-Left"><action name="SendToDesktop" to="left" follow="yes" wrap="yes" /></keybind>
+    <keybind key="W-C-S-Right"><action name="SendToDesktop" to="right" follow="yes" wrap="yes" /></keybind>
+    <keybind key="W-Tab"><action name="GoToDesktop" to="right" wrap="yes" /></keybind>
+    <keybind key="W-S-Tab"><action name="GoToDesktop" to="left" wrap="yes" /></keybind>
+    <keybind key="C-S-Escape"><action name="Execute" command="dms ipc call processlist focusOrToggle" /></keybind>
+
+    <keybind key="A-Tab"><action name="NextWindow" /></keybind>
+    <keybind key="A-S-Tab"><action name="PreviousWindow" /></keybind>
+    <keybind key="W-q"><action name="Close" /></keybind>
+    <keybind key="A-F4"><action name="Close" /></keybind>
+    <keybind key="A-space"><action name="ShowMenu" menu="client-menu" atCursor="no" /></keybind>
+    <keybind key="W-d"><action name="ToggleShowDesktop" /></keybind>
+    <keybind key="W-Left"><action name="SnapToEdge" direction="left" /></keybind>
+    <keybind key="W-Right"><action name="SnapToEdge" direction="right" /></keybind>
+    <keybind key="W-Up"><action name="Maximize" /></keybind>
+    <keybind key="W-Down">
+      <action name="If">
+        <query maximized="both" />
+        <then><action name="UnMaximize" /></then>
+        <else><action name="Iconify" /></else>
+      </action>
+    </keybind>
+
+    <keybind key="W-S-s"><action name="Execute" command="dms screenshot" /></keybind>
+    <keybind key="Print"><action name="Execute" command="dms screenshot" /></keybind>
+    <keybind key="C-Print"><action name="Execute" command="dms screenshot full" /></keybind>
+    <keybind key="A-Print"><action name="Execute" command="dms screenshot window" /></keybind>
+    <keybind key="C-A-a"><action name="Execute" command="dms screenshot draw" /></keybind>
+    <keybind key="C-A-S-a"><action name="Execute" command="dms screenshot" /></keybind>
+
+    <keybind key="XF86AudioLowerVolume"><action name="Execute" command="dms ipc call audio decrement 3" /></keybind>
+    <keybind key="XF86AudioRaiseVolume"><action name="Execute" command="dms ipc call audio increment 3" /></keybind>
+    <keybind key="XF86AudioMute"><action name="Execute" command="dms ipc call audio mute" /></keybind>
+    <keybind key="XF86AudioMicMute"><action name="Execute" command="dms ipc call audio micmute" /></keybind>
+    <keybind key="XF86AudioPlay"><action name="Execute" command="dms ipc call mpris playPause" /></keybind>
+    <keybind key="XF86AudioPause"><action name="Execute" command="dms ipc call mpris playPause" /></keybind>
+    <keybind key="XF86AudioNext"><action name="Execute" command="dms ipc call mpris next" /></keybind>
+    <keybind key="XF86AudioPrev"><action name="Execute" command="dms ipc call mpris previous" /></keybind>
+    <keybind key="XF86MonBrightnessDown"><action name="Execute" command="dms ipc call brightness decrement 5" /></keybind>
+    <keybind key="XF86MonBrightnessUp"><action name="Execute" command="dms ipc call brightness increment 5" /></keybind>
+  </keyboard>
+
+  <libinput>
+    <device category="touchpad">
+      <naturalScroll>yes</naturalScroll>
+      <accelProfile>flat</accelProfile>
+      <pointerSpeed>0.0</pointerSpeed>
+    </device>
+    <device category="non-touch">
+      <accelProfile>flat</accelProfile>
+      <pointerSpeed>0.0</pointerSpeed>
+    </device>
+  </libinput>
+  <mouse>
+    <default />
+    <context name="All">
+      <mousebind direction="W-Up" action="Scroll">
+        <action name="GoToDesktop" to="left" wrap="yes" />
+      </mousebind>
+      <mousebind direction="W-Down" action="Scroll">
+        <action name="GoToDesktop" to="right" wrap="yes" />
+      </mousebind>
+      <mousebind direction="W-S-Up" action="Scroll">
+        <action name="SendToDesktop" to="left" follow="yes" wrap="yes" />
+      </mousebind>
+      <mousebind direction="W-S-Down" action="Scroll">
+        <action name="SendToDesktop" to="right" follow="yes" wrap="yes" />
+      </mousebind>
+    </context>
+  </mouse>
+</labwc_config>
