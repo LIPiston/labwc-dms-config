@@ -1,0 +1,8 @@
+#!/bin/sh
+# Set the internal labwc display to 150% once the output exists.
+for output in eDP-1 eDP-2; do
+    if /usr/bin/wlr-randr --output "$output" --scale 1.5 >/dev/null 2>&1; then
+        exit 0
+    fi
+done
+exit 1

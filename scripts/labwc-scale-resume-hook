@@ -1,0 +1,24 @@
+#!/bin/sh
+# Restore the user's labwc scale after suspend/hibernate resume.
+# system-sleep hooks run as root, so invoke wlr-randr inside the user session.
+case "$1/$2" in
+    post/suspend|post/hibernate|post/hybrid-sleep|post/suspend-then-hibernate)
+        for account in <user>:1000 greeter:962; do
+            user=${account%:*}
+            uid=${account#*:}
+            runtime_dir=/run/user/$uid
+            for attempt in 1 2 3 4 5 6 7 8 9 10; do
+                for socket in "$runtime_dir"/wayland-*; do
+                    [ -S "$socket" ] || continue
+                    display=${socket##*/}
+                    if runuser -u "$user" -- env XDG_RUNTIME_DIR="$runtime_dir" WAYLAND_DISPLAY="$display" /usr/bin/wlr-randr --output eDP-2 --scale 1.5 >/dev/null 2>&1 || \
+                       runuser -u "$user" -- env XDG_RUNTIME_DIR="$runtime_dir" WAYLAND_DISPLAY="$display" /usr/bin/wlr-randr --output eDP-1 --scale 1.5 >/dev/null 2>&1; then
+                        break 2
+                    fi
+                done
+                /usr/bin/sleep 1
+            done
+        done
+        ;;
+esac
+exit 0

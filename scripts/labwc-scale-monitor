@@ -1,0 +1,35 @@
+#!/bin/sh
+# Keep labwc outputs at 150%, including after suspend/resume reconnects.
+# The script discovers Wayland sockets so it also works for the greetd user.
+
+while :; do
+    runtime_dir="/run/user/$(id -u)"
+    displays=""
+    if [ -n "${WAYLAND_DISPLAY:-}" ]; then
+        displays="$WAYLAND_DISPLAY"
+    fi
+    for socket in "$runtime_dir"/wayland-*; do
+        [ -S "$socket" ] || continue
+        name=${socket##*/}
+        case " $displays " in
+            *" $name "*) ;;
+            *) displays="$displays $name" ;;
+        esac
+    done
+
+    for display in $displays; do
+        outputs=$(WAYLAND_DISPLAY="$display" /usr/bin/wlr-randr 2>/dev/null) || continue
+        for output in $(printf '%s\n' "$outputs" | /usr/bin/awk '$1 == "eDP-1" || $1 == "eDP-2" { print $1 }'); do
+            scale=$(printf '%s\n' "$outputs" | /usr/bin/awk -v output="$output" '
+                $1 == output { in_output=1; next }
+                in_output && $1 == "Scale:" { print $2; exit }
+                in_output && /^[^[:space:]]/ { in_output=0 }
+            ')
+            case "$scale" in
+                1.500000|1.5) ;;
+                *) WAYLAND_DISPLAY="$display" /usr/bin/wlr-randr --output "$output" --scale 1.5 >/dev/null 2>&1 || : ;;
+            esac
+        done
+    done
+    /usr/bin/sleep 2
+done

@@ -1,0 +1,5 @@
+#!/bin/sh
+# Do not contact frozen user sessions from a system-sleep hook.
+case "$1" in
+    post) /usr/bin/systemctl --no-block start labwc-scale-restore.service ;;
+esac
