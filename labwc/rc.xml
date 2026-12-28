@@ -4,9 +4,9 @@
     <primarySelection>no</primarySelection>
   </core>
   <desktops number="3" />
-
+  
   <keyboard>
-
+    
     <keybind key="W-s"><action name="Execute" command="dms ipc call spotlight toggle" /></keybind>
     <keybind key="W-b"><action name="Execute" command="google-chrome-stable" /></keybind><keybind key="W-e"><action name="Execute" command="nautilus" /></keybind>
     <keybind key="W-Return"><action name="Execute" command="kitty" /></keybind>
@@ -23,7 +23,7 @@
     <keybind key="W-Tab"><action name="GoToDesktop" to="right" wrap="yes" /></keybind>
     <keybind key="W-S-Tab"><action name="GoToDesktop" to="left" wrap="yes" /></keybind>
     <keybind key="C-S-Escape"><action name="Execute" command="dms ipc call processlist focusOrToggle" /></keybind>
-
+    
     <keybind key="A-Tab"><action name="NextWindow" /></keybind>
     <keybind key="A-S-Tab"><action name="PreviousWindow" /></keybind>
     <keybind key="W-q"><action name="Close" /></keybind>
@@ -40,14 +40,14 @@
         <else><action name="Iconify" /></else>
       </action>
     </keybind>
-
+    
     <keybind key="W-S-s"><action name="Execute" command="dms screenshot" /></keybind>
     <keybind key="Print"><action name="Execute" command="dms screenshot" /></keybind>
     <keybind key="C-Print"><action name="Execute" command="dms screenshot full" /></keybind>
     <keybind key="A-Print"><action name="Execute" command="dms screenshot window" /></keybind>
     <keybind key="C-A-a"><action name="Execute" command="dms screenshot draw" /></keybind>
     <keybind key="C-A-S-a"><action name="Execute" command="dms screenshot" /></keybind>
-
+    
     <keybind key="XF86AudioLowerVolume"><action name="Execute" command="dms ipc call audio decrement 3" /></keybind>
     <keybind key="XF86AudioRaiseVolume"><action name="Execute" command="dms ipc call audio increment 3" /></keybind>
     <keybind key="XF86AudioMute"><action name="Execute" command="dms ipc call audio mute" /></keybind>
@@ -59,7 +59,7 @@
     <keybind key="XF86MonBrightnessDown"><action name="Execute" command="dms ipc call brightness decrement 5" /></keybind>
     <keybind key="XF86MonBrightnessUp"><action name="Execute" command="dms ipc call brightness increment 5" /></keybind>
   </keyboard>
-
+  
   <libinput>
     <device category="touchpad">
       <naturalScroll>yes</naturalScroll>
@@ -73,6 +73,10 @@
   </libinput>
   <mouse>
     <default />
+    <!-- Let the DMS desktop layer receive right-clicks instead of labwc's default root menu. -->
+    <context name="Root">
+      <mousebind button="Right" action="Press" />
+    </context>
     <context name="All">
       <mousebind direction="W-Up" action="Scroll">
         <action name="GoToDesktop" to="left" wrap="yes" />
